@@ -297,7 +297,7 @@ Start all the automations. If a template instance is provided, all the automatio
 <a name="InfiniLoadClient+sync"></a>
 ### infiniLoadClient.sync() ⇒ <code>Promise</code>
 Force a new subscription with the current settings.
-This is used to wait for previous server updates to propagate to client.
+This is useful for waiting previous server updates to propagate to client.
 If this called before starting, an error will be thrown.
 
 **Kind**: instance method of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
@@ -337,7 +337,7 @@ Server side interface for loading collection data incrementally.
         * [~SelectorFactory](#InfiniLoadServer..SelectorFactory) ⇒ <code>Object</code>
         * [~SortFactory](#InfiniLoadServer..SortFactory) ⇒ <code>Object</code>
         * [~FieldsFactory](#InfiniLoadServer..FieldsFactory) ⇒ <code>Object</code>
-        * [~Affiliation](#InfiniLoadServer..Affiliation) ⇒ <code>Mongo.Cursor</code> &#124; <code>Array.&lt;Mongo.Cursor&gt;</code>
+        * [~Affiliation](#InfiniLoadServer..Affiliation) : <code>function</code>
         * [~ServerOptions](#InfiniLoadServer..ServerOptions) : <code>Object</code>
         * [~SubscribeOptions](#InfiniLoadServer..SubscribeOptions) : <code>Object</code>
         * [~StatsDocument](#InfiniLoadServer..StatsDocument) : <code>Object</code>
@@ -415,14 +415,15 @@ Return dynamic fields object based on user info and client parameters.
 | params | <code>Object</code> | Parameters set by client. |
 
 <a name="InfiniLoadServer..Affiliation"></a>
-### InfiniLoadServer~Affiliation ⇒ <code>Mongo.Cursor</code> &#124; <code>Array.&lt;Mongo.Cursor&gt;</code>
-Return affiliated cursors.
+### InfiniLoadServer~Affiliation : <code>function</code>
+Use the add callback to add affiliated documents.
 
 **Kind**: inner typedef of <code>[InfiniLoadServer](#InfiniLoadServer)</code>  
 
-| Param | Type |
-| --- | --- |
-| cursor | <code>Mongo.Cursor</code> | 
+| Param | Type | Description |
+| --- | --- | --- |
+| doc | <code>Object</code> |  |
+| add | <code>function</code> | Same as `this.added` in `Meteor.publish`; pass the collection name as the first parameter, document ID as the second, and the document as the third. |
 
 <a name="InfiniLoadServer..ServerOptions"></a>
 ### InfiniLoadServer~ServerOptions : <code>Object</code>
@@ -438,7 +439,7 @@ Configurable options for server side.
 | sort | <code>Object</code> &#124; <code>[SortFactory](#InfiniLoadServer..SortFactory)</code> | <code>{}</code> | The sort object or a factory function for generating the sort object. |
 | fields | <code>Object</code> &#124; <code>[FieldsFactory](#InfiniLoadServer..FieldsFactory)</code> | <code>{}</code> | The fields object or a factory function for generating the fields object. |
 | timeField | <code>String</code> &#124; <code>Object</code> | <code>{name: &quot;createTime&quot;, type: &quot;number&quot;}</code> | The name and type of the field used for temporal sorting.           If a `string` is provided, it is considered the name of the field and type is the default value `"number"`. |
-| affiliation | <code>[Affiliation](#InfiniLoadServer..Affiliation)</code> | <code></code> | Use this function to return more cursors to be published alongside. |
+| affiliation | <code>[Affiliation](#InfiniLoadServer..Affiliation)</code> | <code></code> | Use this function to add more documents to be published alongside. |
 | slowdown | <code>Number</code> | <code>0</code> | How much time in milliseconds to wait before publishing data. |
 
 <a name="InfiniLoadServer..SubscribeOptions"></a>
@@ -473,3 +474,4 @@ Configurable options for server side.
 | fields | <code>Object</code> | The final fields object used in find. |
 | limit | <code>Number</code> | The find limit. |
 | serverArgs | <code>Object</code> | A copy of the server parameters received from client. |
+
