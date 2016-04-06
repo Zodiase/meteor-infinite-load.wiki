@@ -158,6 +158,7 @@ A reactive data source.
 <a name="InfiniLoadClient+started"></a>
 ### infiniLoadClient.started ⇒ <code>Boolean</code>
 Check if we are started. That is, we are running and no other flags are present.
+A reactive data source.
 
 **Kind**: instance property of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadBase+originalCollection"></a>
