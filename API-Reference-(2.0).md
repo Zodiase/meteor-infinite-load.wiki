@@ -14,6 +14,7 @@ For inheritance only, should not be instantiated directly.</p>
 </dl>
 
 <a name="InfiniLoadBase"></a>
+
 ## InfiniLoadBase
 Common interface shared by both client and server code.
 For inheritance only, should not be instantiated directly.
@@ -33,6 +34,7 @@ For inheritance only, should not be instantiated directly.
         * [~CommonOptions](#InfiniLoadBase..CommonOptions) : <code>Object</code>
 
 <a name="new_InfiniLoadBase_new"></a>
+
 ### new InfiniLoadBase(collection, [options])
 Common constructor shared by both client and server code.
 
@@ -43,22 +45,26 @@ Common constructor shared by both client and server code.
 | [options] | <code>[CommonOptions](#InfiniLoadBase..CommonOptions)</code> | Optional configurations. |
 
 <a name="InfiniLoadBase+originalCollection"></a>
+
 ### infiniLoadBase.originalCollection ⇒ <code>Mongo.Collection</code>
 Returns the collection this InfiniLoad instance belongs to.
 
 **Kind**: instance property of <code>[InfiniLoadBase](#InfiniLoadBase)</code>  
 <a name="InfiniLoadBase+id"></a>
+
 ### infiniLoadBase.id ⇒ <code>String</code>
-Returns the Id of this InfiniLoad instance.
-Ids are unique for each collection they belong to.
+Returns the ID of this InfiniLoad instance.
+IDs are unique for each collection they belong to.
 
 **Kind**: instance property of <code>[InfiniLoadBase](#InfiniLoadBase)</code>  
 <a name="InfiniLoadBase+collectionName"></a>
+
 ### infiniLoadBase.collectionName ⇒ <code>String</code>
 Returns the name of the dedicated collection for this InfiniLoad instance.
 
 **Kind**: instance property of <code>[InfiniLoadBase](#InfiniLoadBase)</code>  
 <a name="InfiniLoadBase.getInstanceCollectionName"></a>
+
 ### InfiniLoadBase.getInstanceCollectionName(collectionName, instanceId) ⇒ <code>String</code>
 Returns the name of the dedicated collection for the specified InfiniLoad instance.
 
@@ -67,9 +73,10 @@ Returns the name of the dedicated collection for the specified InfiniLoad instan
 | Param | Type | Description |
 | --- | --- | --- |
 | collectionName | <code>String</code> | Name of the collection this InfiniLoad instance belongs to. |
-| instanceId | <code>String</code> | Id of this InfiniLoad instance. |
+| instanceId | <code>String</code> | ID of this InfiniLoad instance. |
 
 <a name="InfiniLoadBase._registerInstance"></a>
+
 ### InfiniLoadBase._registerInstance(instance)
 Add the instance to the tracking list. Throws if it already exists.
 
@@ -80,6 +87,7 @@ Add the instance to the tracking list. Throws if it already exists.
 | instance | <code>[InfiniLoadBase](#InfiniLoadBase)</code> | 
 
 <a name="InfiniLoadBase..CommonOptions"></a>
+
 ### InfiniLoadBase~CommonOptions : <code>Object</code>
 Configurable options existing on both client side and server side.
 
@@ -92,6 +100,7 @@ Configurable options existing on both client side and server side.
 | verbose | <code>Boolean</code> | <code>false</code> | Set to `true` to turn on the verbose mode. More logs will be spit out. |
 
 <a name="InfiniLoadClient"></a>
+
 ## InfiniLoadClient ⇐ <code>[InfiniLoadBase](#InfiniLoadBase)</code>
 Client side interface for loading collection data incrementally.
 
@@ -105,6 +114,8 @@ Client side interface for loading collection data incrementally.
         * [.stats](#InfiniLoadClient+stats) ⇒ <code>[StatsDocument](#InfiniLoadServer..StatsDocument)</code>
         * [.limit](#InfiniLoadClient+limit) ⇒ <code>Number</code>
         * [.started](#InfiniLoadClient+started) ⇒ <code>Boolean</code>
+        * [.ready](#InfiniLoadClient+ready) ⇒ <code>Boolean</code>
+        * [.busy](#InfiniLoadClient+busy) ⇒ <code>Boolean</code>
         * [.originalCollection](#InfiniLoadBase+originalCollection) ⇒ <code>Mongo.Collection</code>
         * [.id](#InfiniLoadBase+id) ⇒ <code>String</code>
         * [.collectionName](#InfiniLoadBase+collectionName) ⇒ <code>String</code>
@@ -129,6 +140,7 @@ Client side interface for loading collection data incrementally.
         * [~ClientOptions](#InfiniLoadClient..ClientOptions) : <code>Object</code>
 
 <a name="new_InfiniLoadClient_new"></a>
+
 ### new InfiniLoadClient(collection, [options])
 Creates a new client side InfiniLoad instance for a Mongo.Collection.
 
@@ -139,93 +151,123 @@ Creates a new client side InfiniLoad instance for a Mongo.Collection.
 | [options] | <code>[ClientOptions](#InfiniLoadClient..ClientOptions)</code> | Optional configurations. |
 
 <a name="InfiniLoadClient+rawCollection"></a>
+
 ### infiniLoadClient.rawCollection ⇒ <code>Mongo.Collection</code>
 Get the dedicated collection for this instance for this collection.
 
 **Kind**: instance property of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+stats"></a>
+
 ### infiniLoadClient.stats ⇒ <code>[StatsDocument](#InfiniLoadServer..StatsDocument)</code>
 Get the stats document.
 A reactive data source.
 
 **Kind**: instance property of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+limit"></a>
+
 ### infiniLoadClient.limit ⇒ <code>Number</code>
 Get the current load limit.
 A reactive data source.
 
 **Kind**: instance property of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+started"></a>
+
 ### infiniLoadClient.started ⇒ <code>Boolean</code>
-Check if we are started. That is, we are running and no other flags are present.
+Returns true if running and not stopping.
+A reactive data source.
+
+**Kind**: instance property of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
+<a name="InfiniLoadClient+ready"></a>
+
+### infiniLoadClient.ready ⇒ <code>Boolean</code>
+Returns true if data is ready.
+A reactive data source.
+
+**Kind**: instance property of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
+<a name="InfiniLoadClient+busy"></a>
+
+### infiniLoadClient.busy ⇒ <code>Boolean</code>
+Returns true if there are unresolved requests.
 A reactive data source.
 
 **Kind**: instance property of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadBase+originalCollection"></a>
+
 ### infiniLoadClient.originalCollection ⇒ <code>Mongo.Collection</code>
 Returns the collection this InfiniLoad instance belongs to.
 
 **Kind**: instance property of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadBase+id"></a>
+
 ### infiniLoadClient.id ⇒ <code>String</code>
-Returns the Id of this InfiniLoad instance.
-Ids are unique for each collection they belong to.
+Returns the ID of this InfiniLoad instance.
+IDs are unique for each collection they belong to.
 
 **Kind**: instance property of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadBase+collectionName"></a>
+
 ### infiniLoadClient.collectionName ⇒ <code>String</code>
 Returns the name of the dedicated collection for this InfiniLoad instance.
 
 **Kind**: instance property of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+find"></a>
+
 ### infiniLoadClient.find()
 Same as `Mongo.Collection.prototype.find`.
 A reactive data source.
 
 **Kind**: instance method of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+findOne"></a>
+
 ### infiniLoadClient.findOne()
 Same as `Mongo.Collection.prototype.findOne`.
 A reactive data source.
 
 **Kind**: instance method of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+count"></a>
+
 ### infiniLoadClient.count() ⇒ <code>Number</code>
 Return the number of documents that have been loaded.
 A reactive data source.
 
 **Kind**: instance method of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+countMore"></a>
+
 ### infiniLoadClient.countMore() ⇒ <code>Number</code>
 Return the number of old documents that have not been loaded yet.
 A reactive data source.
 
 **Kind**: instance method of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+countNew"></a>
+
 ### infiniLoadClient.countNew() ⇒ <code>Number</code>
 Return the number of new documents that have not been loaded yet.
 A reactive data source.
 
 **Kind**: instance method of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+countTotal"></a>
+
 ### infiniLoadClient.countTotal() ⇒ <code>Number</code>
 Return the number of all documents in the collection.
 A reactive data source.
 
 **Kind**: instance method of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+hasMore"></a>
+
 ### infiniLoadClient.hasMore() ⇒ <code>Boolean</code>
 Returns `true` if there are more old documents to load.
 A reactive data source.
 
 **Kind**: instance method of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+hasNew"></a>
+
 ### infiniLoadClient.hasNew() ⇒ <code>Boolean</code>
 Returns `true` if there are more new documents to load.
 A reactive data source.
 
 **Kind**: instance method of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+loadMore"></a>
+
 ### infiniLoadClient.loadMore([amount]) ⇒ <code>Promise</code>
 Load more old documents from server.
 If this called before starting, an error will be thrown.
@@ -237,12 +279,14 @@ If this called before starting, an error will be thrown.
 | [amount] | <code>Number</code> | <code>0</code> | The amount to load. If omitted, the default amount would be used. |
 
 <a name="InfiniLoadClient+loadNew"></a>
+
 ### infiniLoadClient.loadNew() ⇒ <code>Promise</code>
 Load all new documents from server.
 If this called before starting, an error will be thrown.
 
 **Kind**: instance method of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+setServerParameters"></a>
+
 ### infiniLoadClient.setServerParameters(data) ⇒ <code>Promise</code>
 Set the parameters sent to the server side.
 If used before starting, registering any ready callbacks will not take effect.
@@ -254,6 +298,7 @@ If used before starting, registering any ready callbacks will not take effect.
 | data | <code>Object</code> | 
 
 <a name="InfiniLoadClient+getServerParameters"></a>
+
 ### infiniLoadClient.getServerParameters() ⇒ <code>Object</code>
 Get the last parameters received by the server.
 The data returned is not necessarily the same as the value just set since
@@ -262,6 +307,7 @@ A reactive data source.
 
 **Kind**: instance method of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+on"></a>
+
 ### infiniLoadClient.on(events, handler) ⇒ <code>[InfiniLoadClient](#InfiniLoadClient)</code>
 Attach an event handler function for one or more events.
 
@@ -274,6 +320,7 @@ Attach an event handler function for one or more events.
 | handler | <code>function</code> | The callback function. |
 
 <a name="InfiniLoadClient+off"></a>
+
 ### infiniLoadClient.off(events, handler) ⇒ <code>[InfiniLoadClient](#InfiniLoadClient)</code>
 Remove an event handler.
 
@@ -286,6 +333,7 @@ Remove an event handler.
 | handler | <code>function</code> | The matching callback function. |
 
 <a name="InfiniLoadClient+start"></a>
+
 ### infiniLoadClient.start([template]) ⇒ <code>Promise</code>
 Start all the automations. If a template instance is provided, all the automations will be attached to it so they will be terminated automatically.
 
@@ -296,6 +344,7 @@ Start all the automations. If a template instance is provided, all the automatio
 | [template] | <code>Blaze.TemplateInstance</code> | 
 
 <a name="InfiniLoadClient+sync"></a>
+
 ### infiniLoadClient.sync() ⇒ <code>Promise</code>
 Force a new subscription with the current settings.
 This is useful for waiting previous server updates to propagate to client.
@@ -303,11 +352,13 @@ If this called before starting, an error will be thrown.
 
 **Kind**: instance method of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient+stop"></a>
+
 ### infiniLoadClient.stop() ⇒ <code>Promise</code>
 Stop all the automations.
 
 **Kind**: instance method of <code>[InfiniLoadClient](#InfiniLoadClient)</code>  
 <a name="InfiniLoadClient..ClientOptions"></a>
+
 ### InfiniLoadClient~ClientOptions : <code>Object</code>
 Configurable options for client side.
 
@@ -321,6 +372,7 @@ Configurable options for client side.
 | limitIncrement | <code>Number</code> | <code>initialLimit</code> | The number of additional documents to load on `.loadMore()` by default. |
 
 <a name="InfiniLoadServer"></a>
+
 ## InfiniLoadServer ⇐ <code>[InfiniLoadBase](#InfiniLoadBase)</code>
 Server side interface for loading collection data incrementally.
 
@@ -344,6 +396,7 @@ Server side interface for loading collection data incrementally.
         * [~StatsDocument](#InfiniLoadServer..StatsDocument) : <code>Object</code>
 
 <a name="new_InfiniLoadServer_new"></a>
+
 ### new InfiniLoadServer(collection, [options])
 Creates a new server side InfiniLoad instance for a Mongo.Collection.
 
@@ -354,22 +407,26 @@ Creates a new server side InfiniLoad instance for a Mongo.Collection.
 | [options] | <code>[ServerOptions](#InfiniLoadServer..ServerOptions)</code> | Optional configurations. |
 
 <a name="InfiniLoadBase+originalCollection"></a>
+
 ### infiniLoadServer.originalCollection ⇒ <code>Mongo.Collection</code>
 Returns the collection this InfiniLoad instance belongs to.
 
 **Kind**: instance property of <code>[InfiniLoadServer](#InfiniLoadServer)</code>  
 <a name="InfiniLoadBase+id"></a>
+
 ### infiniLoadServer.id ⇒ <code>String</code>
-Returns the Id of this InfiniLoad instance.
-Ids are unique for each collection they belong to.
+Returns the ID of this InfiniLoad instance.
+IDs are unique for each collection they belong to.
 
 **Kind**: instance property of <code>[InfiniLoadServer](#InfiniLoadServer)</code>  
 <a name="InfiniLoadBase+collectionName"></a>
+
 ### infiniLoadServer.collectionName ⇒ <code>String</code>
 Returns the name of the dedicated collection for this InfiniLoad instance.
 
 **Kind**: instance property of <code>[InfiniLoadServer](#InfiniLoadServer)</code>  
 <a name="InfiniLoadServer..SubscribeOptions"></a>
+
 ### InfiniLoadServer~SubscribeOptions : <code>Object</code>
 **Kind**: inner typedef of <code>[InfiniLoadServer](#InfiniLoadServer)</code>  
 **Properties**
@@ -383,6 +440,7 @@ Returns the name of the dedicated collection for this InfiniLoad instance.
 | quit | <code>Boolean</code> | Set to `true` to ask server to clean up subscription. |
 
 <a name="InfiniLoadServer..SelectorFactory"></a>
+
 ### InfiniLoadServer~SelectorFactory ⇒ <code>Object</code>
 Return dynamic selector object based on user info and client parameters.
 
@@ -394,6 +452,7 @@ Return dynamic selector object based on user info and client parameters.
 | params | <code>Object</code> | Parameters set by client. |
 
 <a name="InfiniLoadServer..SortFactory"></a>
+
 ### InfiniLoadServer~SortFactory ⇒ <code>Object</code>
 Return dynamic sort object based on user info and client parameters.
 
@@ -405,6 +464,7 @@ Return dynamic sort object based on user info and client parameters.
 | params | <code>Object</code> | Parameters set by client. |
 
 <a name="InfiniLoadServer..FieldsFactory"></a>
+
 ### InfiniLoadServer~FieldsFactory ⇒ <code>Object</code>
 Return dynamic fields object based on user info and client parameters.
 
@@ -416,6 +476,7 @@ Return dynamic fields object based on user info and client parameters.
 | params | <code>Object</code> | Parameters set by client. |
 
 <a name="InfiniLoadServer..Affiliation"></a>
+
 ### InfiniLoadServer~Affiliation : <code>function</code>
 Use the add callback to add affiliated documents.
 
@@ -427,6 +488,7 @@ Use the add callback to add affiliated documents.
 | add | <code>function</code> | Same as `this.added` in `Meteor.publish`; pass the collection name as the first parameter, document ID as the second, and the document as the third. |
 
 <a name="InfiniLoadServer..ServerOptions"></a>
+
 ### InfiniLoadServer~ServerOptions : <code>Object</code>
 Configurable options for server side.
 
@@ -444,6 +506,7 @@ Configurable options for server side.
 | slowdown | <code>Number</code> | <code>0</code> | How much time in milliseconds to wait before publishing data. |
 
 <a name="InfiniLoadServer..SubscribeOptions"></a>
+
 ### InfiniLoadServer~SubscribeOptions : <code>Object</code>
 **Kind**: inner typedef of <code>[InfiniLoadServer](#InfiniLoadServer)</code>  
 **Properties**
@@ -456,6 +519,7 @@ Configurable options for server side.
 | lastLoadTime | <code>Number</code> | Cut-off time between new and old documents.           This is tracked by the client so other parameters can be changed without moving the cut-off line. |
 
 <a name="InfiniLoadServer..StatsDocument"></a>
+
 ### InfiniLoadServer~StatsDocument : <code>Object</code>
 **Kind**: inner typedef of <code>[InfiniLoadServer](#InfiniLoadServer)</code>  
 **Properties**
